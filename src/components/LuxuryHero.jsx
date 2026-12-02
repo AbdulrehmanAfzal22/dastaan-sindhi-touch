@@ -2,8 +2,7 @@ import {useEffect,useRef} from 'react';
 import {ArrowDown,ArrowUpRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 
-const heroImage = '/assets/campaign/dastaan-hero-smile.webp';
-const mobileHeroImage = '/assets/campaign/dastaan-hero-smile-mobile.webp';
+const heroImage = '/assets/campaign/dastaan-sindhi-touch-hero.jpg';
 
 export default function LuxuryHero(){
   const heroRef=useRef(null);
@@ -26,8 +25,7 @@ export default function LuxuryHero(){
 
   return <section ref={heroRef} className="luxury-hero home-hero" aria-labelledby="hero-title" style={{'--hero-image-source': `url("${heroImage}")`}}>
     <picture className="home-hero__media">
-      <source media="(max-width: 900px)" srcSet={mobileHeroImage}/>
-      <img className="luxury-hero__image" src={heroImage} sizes="100vw" alt="Model wearing gold earrings with a black dupatta" fetchPriority="high" decoding="async"/>
+      <img className="luxury-hero__image" src={heroImage} sizes="100vw" alt="Model wearing traditional Sindhi jewelry and a black dupatta" fetchPriority="high" decoding="async"/>
     </picture>
     <div className="luxury-hero__shade"/>
     <div className="luxury-hero__content">
