@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {AnimatePresence,motion,useMotionValue,useReducedMotion,useSpring} from 'framer-motion';
 import {ArrowUpRight} from 'lucide-react';
@@ -110,7 +111,7 @@ function CollectionPuzzleCard({collection,index,ratio,left,top,width,height,ente
       transition={{duration:.48,ease}}
     >
       <span className="collection-puzzle__media">
-        {collection.image&&<img className="collection-puzzle__image" src={collection.image} alt={collection.alt||collection.name} loading="eager" decoding="async"/>}
+        {collection.image&&<PerformanceImage className="collection-puzzle__image" src={collection.image} alt={collection.alt||collection.name} loading="eager" decoding="async"/>}
         <span className="collection-puzzle__shade" aria-hidden="true"/>
       </span>
       <span className="collection-puzzle__copy">

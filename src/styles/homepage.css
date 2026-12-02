@@ -88,6 +88,7 @@
 .new-arrivals__viewport{position:relative;max-width:1680px;margin:0 auto;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
 .new-arrivals__viewport:active{cursor:grabbing}
 .new-arrivals__track{display:flex;align-items:stretch;gap:clamp(12px,1.3vw,24px);will-change:transform;transition:transform 860ms cubic-bezier(.22,1,.36,1)}
+.new-arrivals__spacer{flex:0 0 auto;pointer-events:none}
 .new-arrivals__card{position:relative;flex:0 0 clamp(260px,23vw,360px);min-width:0;pointer-events:auto}
 .new-arrivals__card-shell{position:relative;display:block;padding:0}
 .new-arrivals__image-link{position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
@@ -364,3 +365,15 @@
 .home-collections .home-collection-card:hover .me-collection-card__title,.home-collections .home-collection-card:focus-visible .me-collection-card__title{color:var(--color-bronze);transform:none}
 @media(max-width:767px){.home-collections .home-collection-card{gap:12px}.home-collections .home-collection-card .me-collection-card__image{width:min(100%,230px)}.home-collections .home-collection-card .me-collection-card__title{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.home-collections .home-collection-card .me-collection-card__image,.home-collections .home-collection-card .me-collection-card__title{transition:none}}
+
+.instagram-skeleton .hood-instagram-embeds__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:hidden}
+.instagram-skeleton__line,.instagram-skeleton__card{display:block;background:linear-gradient(100deg,var(--surface-hover) 20%,var(--surface) 40%,var(--surface-hover) 60%);background-size:220% 100%;animation:instagram-skeleton-shimmer 1.4s ease-in-out infinite}
+.instagram-skeleton__line{height:14px;width:min(360px,70vw);margin:12px 0}
+.instagram-skeleton__line--title{height:30px;width:min(420px,76vw)}
+.instagram-skeleton__line--copy{width:min(300px,62vw)}
+.instagram-skeleton__card{aspect-ratio:4/5}
+@keyframes instagram-skeleton-shimmer{to{background-position:-220% 0}}
+@media(max-width:900px){.instagram-skeleton .hood-instagram-embeds__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.instagram-skeleton .hood-instagram-embeds__grid{grid-template-columns:84% 84%;gap:12px}}
+@media(prefers-reduced-motion:reduce){.instagram-skeleton__line,.instagram-skeleton__card{animation:none}}
+.route-loading{display:grid;min-height:60svh;place-items:center;color:var(--text-secondary)}

@@ -1,9 +1,9 @@
 import {categoryImageUrl,imageUrl} from './supabase';
 
 const editorialImages=[
-  'https://images.pexels.com/photos/39705623/pexels-photo-39705623.jpeg?auto=compress&cs=tinysrgb&w=1100',
-  'https://images.pexels.com/photos/14801160/pexels-photo-14801160.jpeg?auto=compress&cs=tinysrgb&w=1100',
-  'https://images.pexels.com/photos/34976482/pexels-photo-34976482.jpeg?auto=compress&cs=tinysrgb&w=1100'
+  'https://images.pexels.com/photos/39705623/pexels-photo-39705623.jpeg?auto=compress&cs=tinysrgb&w=1100&fm=webp',
+  'https://images.pexels.com/photos/14801160/pexels-photo-14801160.jpeg?auto=compress&cs=tinysrgb&w=1100&fm=webp',
+  'https://images.pexels.com/photos/34976482/pexels-photo-34976482.jpeg?auto=compress&cs=tinysrgb&w=1100&fm=webp'
 ];
 
 export function collectionImage(category,productImage,index=0){

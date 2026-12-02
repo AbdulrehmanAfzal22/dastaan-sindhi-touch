@@ -1,3 +1,4 @@
+import PerformanceImage from '../components/PerformanceImage';
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useWishlist } from "../hooks/useWishlist";
@@ -33,7 +34,7 @@ export default function Wishlist() {
           return (
             <article key={item.product_id} className="product-card">
               <Link to={product ? `/product/${product.id}` : '/shop'} className="product-photo">
-                {image ? <img src={imageUrl(image.path)} alt={product?.name} /> : <span className="image-empty">Image unavailable</span>}
+                {image ? <PerformanceImage src={imageUrl(image.path)} alt={product?.name} /> : <span className="image-empty">Image unavailable</span>}
               </Link>
               <div className="product-meta">
                 <Link to={product ? `/product/${product.id}` : '/shop'}><h3>{product?.name || 'This piece is no longer available'}</h3></Link>

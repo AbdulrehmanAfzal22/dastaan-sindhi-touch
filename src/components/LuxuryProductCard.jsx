@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {productCardHref} from '../lib/categoryColourCards.mjs';
 import BundleCardCollage from './BundleCardCollage';
 import ProductPrice from './ProductPrice';
@@ -17,7 +18,7 @@ export default function LuxuryProductCard({product,onQuickView,onWishlist,saving
   return <article className={`luxury-product-card product-card--clickable ${product.categories?.is_accessory?'luxury-product-card--accessory':''} ${product.is_bundle?'luxury-product-card--bundle':''}`}>
     <div className="luxury-product-card__visual">
       <Link to={productCardHref(product)} className="luxury-product-card__image-link" aria-label={`View ${product.name}`}>
-        {product.is_bundle?<BundleCardCollage product={product}/>:image?<><img className="luxury-product-card__image" src={imageUrl(image.path)} alt={image.alt||product.name} loading="lazy" decoding="async"/>{alternateImage&&<img className="luxury-product-card__image luxury-product-card__image--alternate" src={imageUrl(alternateImage.path)} alt={alternateImage.alt||`${product.name}, alternate view`} loading="lazy" decoding="async"/>}</>:<span className="image-empty">Image unavailable</span>}
+        {product.is_bundle?<BundleCardCollage product={product}/>:image?<><PerformanceImage className="luxury-product-card__image" src={imageUrl(image.path)} alt={image.alt||product.name} loading="lazy" decoding="async"/>{alternateImage&&<PerformanceImage className="luxury-product-card__image luxury-product-card__image--alternate" src={imageUrl(alternateImage.path)} alt={alternateImage.alt||`${product.name}, alternate view`} loading="lazy" decoding="async"/>}</>:<span className="image-empty">Image unavailable</span>}
       </Link>
       <div className="luxury-product-card__actions" aria-label={`${product.name} quick actions`}>
         <>{!product.enquiry_only&&<button type="button" onClick={()=>onWishlist?onWishlist(product):navigate(`/product/${product.id}`)} aria-label={`Add ${product.name} to wishlist`} disabled={saving}><Heart size={17}/><span>{saving?'Saving…':'Save'}</span></button>}</>
@@ -45,7 +46,7 @@ export function LuxuryQuickView({product,onClose}){
   if(!product)return null;
   return <Modal open={Boolean(product)} onClose={()=>onClose(null)} className="quick-view" labelledBy="quick-view-title">
     <button className="quick-view__close" type="button" onClick={()=>onClose(null)} aria-label="Close quick view"><X size={20}/></button>
-    <div className={product.categories?.is_accessory?'quick-view__image quick-view__image--accessory':'quick-view__image'}>{product.is_bundle?<BundleCardCollage product={product}/>:image?<img src={imageUrl(image.path)} alt={image.alt||product.name}/>:<span className="image-empty">Image unavailable</span>}</div>
+    <div className={product.categories?.is_accessory?'quick-view__image quick-view__image--accessory':'quick-view__image'}>{product.is_bundle?<BundleCardCollage product={product}/>:image?<PerformanceImage src={imageUrl(image.path)} alt={image.alt||product.name}/>:<span className="image-empty">Image unavailable</span>}</div>
     <div className="quick-view__content"><p className="eyebrow">{product.categories?.name||'Dastaan Crafts'}</p><h2 id="quick-view-title">{product.name}</h2><p className="quick-view__price"><ProductPrice product={product}/></p><p>{product.description}</p><>{!product.enquiry_only&&<button type="button" className="luxury-outline-button luxury-outline-button--dark" onClick={saveToWishlist} disabled={saving}><Heart size={16}/>{saving?'Saving…':'Save to wishlist'}</button>}</><Link className="luxury-text-link" to={productCardHref(product)} onClick={()=>onClose(null)}>Discover this piece <ArrowUpRight size={17}/></Link></div>
   </Modal>;
 }

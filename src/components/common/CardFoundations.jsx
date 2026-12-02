@@ -1,7 +1,8 @@
+import PerformanceImage from '../PerformanceImage';
 import {Link} from 'react-router-dom';
 
 function Media({image,alt='',className=''}){
-  return image?<img className={className} src={image} alt={alt} loading="lazy" decoding="async"/>:null;
+  return image?<PerformanceImage className={className} src={image} alt={alt} loading="lazy" decoding="async"/>:null;
 }
 
 export function ProductCardFoundation({to,image,alt='',name,category,price,children,className=''}){

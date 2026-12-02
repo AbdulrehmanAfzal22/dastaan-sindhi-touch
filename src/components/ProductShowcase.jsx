@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {sellingPrice} from '../lib/productPricing';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,Eye,Heart} from 'lucide-react';
@@ -17,6 +18,7 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
   const wishlist=useWishlist(user?.id,{enabled:false});
   const navigate=useNavigate();
   const trackRef = useRef(null);
+  const viewportRef = useRef(null);
   const [quickView,setQuickView]=useState(null);
   const [saving,setSaving]=useState(null);
   const [isPaused,setIsPaused]=useState(false);
@@ -24,9 +26,15 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
   const [dragStart,setDragStart]=useState(null);
   const [dragOffset,setDragOffset]=useState(0);
   const [cardWidth,setCardWidth]=useState(340);
+  const [cardGap,setCardGap]=useState(24);
+  const [visibleCount,setVisibleCount]=useState(3);
   const reducedMotionRef = useRef(false);
 
-  const slides=useMemo(()=>products.length?[...products,...products]:[],[products]);
+  const slides=useMemo(()=>products.slice(0,10),[products]);
+  const maxStartIndex=Math.max(0,slides.length-visibleCount);
+  const firstRenderedIndex=Math.max(0,activeIndex-1);
+  const lastRenderedIndex=Math.min(slides.length,activeIndex+visibleCount+1);
+  const renderedSlides=slides.slice(firstRenderedIndex,lastRenderedIndex);
 
   useEffect(()=>{
     if(typeof window === 'undefined') return;
@@ -38,32 +46,36 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
   },[]);
 
   useEffect(()=>{
-    if(!products.length || reducedMotionRef.current || isPaused || slides.length < 2) return;
+    if(!slides.length || reducedMotionRef.current || isPaused || maxStartIndex < 1) return;
     const timeout=window.setTimeout(()=>{
-      setActiveIndex(prev => (prev + 1) % products.length);
+      setActiveIndex(prev => prev >= maxStartIndex ? 0 : prev + 1);
     },AUTO_PLAY_MS);
     return ()=>window.clearTimeout(timeout);
-  },[activeIndex,products.length,isPaused,slides.length]);
+  },[activeIndex,isPaused,maxStartIndex,slides.length]);
 
   useEffect(()=>{
-    if(!trackRef.current) return;
+    if(!trackRef.current||!viewportRef.current) return;
     const track=trackRef.current;
-    const firstCard=track.querySelector('.new-arrivals__card');
-    if(!firstCard) return;
-    const styles=window.getComputedStyle(track);
-    const gap=parseFloat(styles.columnGap || styles.gap || '24');
-    setCardWidth(firstCard.getBoundingClientRect().width + gap);
-
-    const onResize=()=>{
+    const viewport=viewportRef.current;
+    const measure=()=>{
       const card=track.querySelector('.new-arrivals__card');
       if(!card) return;
-      const nextGap=parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '24');
-      setCardWidth(card.getBoundingClientRect().width + nextGap);
+      const gap=parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '24');
+      const nextCardWidth=card.getBoundingClientRect().width+gap;
+      setCardGap(gap);
+      setCardWidth(nextCardWidth);
+      setVisibleCount(Math.max(1,Math.ceil(viewport.clientWidth/nextCardWidth)));
     };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(viewport);
+    window.addEventListener('resize',measure);
+    return ()=>{observer.disconnect();window.removeEventListener('resize',measure);};
+  },[slides.length]);
 
-    window.addEventListener('resize',onResize);
-    return ()=>window.removeEventListener('resize',onResize);
-  },[products.length]);
+  useEffect(()=>{
+    setActiveIndex(index=>Math.min(index,maxStartIndex));
+  },[maxStartIndex]);
 
   async function saveToWishlist(product){
     if(!user){navigate(`/login?returnTo=${encodeURIComponent(`/product/${product.id}`)}`);return;}
@@ -84,9 +96,9 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
   }
 
   function moveTo(direction){
-    if(!products.length) return;
+    if(maxStartIndex<1) return;
     setIsPaused(true);
-    setActiveIndex(prev => (prev + direction + products.length) % products.length);
+    setActiveIndex(prev => (prev+direction+maxStartIndex+1)%(maxStartIndex+1));
     window.setTimeout(() => {
       if(!reducedMotionRef.current) setIsPaused(false);
     },AUTO_PLAY_MS);
@@ -108,9 +120,9 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
     if(dragStart===null) return;
     const threshold=Math.min(cardWidth * 0.22, 100);
     if(dragOffset < -threshold){
-      setActiveIndex(prev => (prev + 1) % products.length);
+      setActiveIndex(prev=>prev>=maxStartIndex?0:prev+1);
     } else if(dragOffset > threshold){
-      setActiveIndex(prev => (prev - 1 + products.length) % products.length);
+      setActiveIndex(prev=>prev<=0?maxStartIndex:prev-1);
     }
     setDragStart(null);
     setDragOffset(0);
@@ -119,7 +131,7 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
     },AUTO_PLAY_MS);
   }
 
-  const translateX = -((products.length + activeIndex) * cardWidth) + dragOffset;
+  const translateX=-(activeIndex*cardWidth)+dragOffset;
 
   if(loading){
     return <section className={`luxury-products home-new-arrivals ${className}`.trim()} id="new-arrivals" aria-labelledby="new-arrivals-title"><Loading label="Curating the latest pieces…"/></section>;
@@ -146,19 +158,20 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
       <Link className="luxury-text-link" to="/shop">View the collection <ArrowUpRight size={17}/></Link>
     </div>
 
-    <div className="new-arrivals__viewport" onMouseEnter={pauseAutoplay} onMouseLeave={resumeAutoplay} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerLeave={handlePointerEnd} onPointerCancel={handlePointerEnd}>
+    <div ref={viewportRef} className="new-arrivals__viewport" onMouseEnter={pauseAutoplay} onMouseLeave={resumeAutoplay} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerLeave={handlePointerEnd} onPointerCancel={handlePointerEnd}>
       <div ref={trackRef} className="new-arrivals__track" style={{transform:`translate3d(${translateX}px,0,0)`, transition: reducedMotionRef.current ? 'none' : `transform ${TRANSITION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`}}>
-        {slides.map((product,index)=>{
+        {firstRenderedIndex>0&&<div className="new-arrivals__spacer" style={{width:firstRenderedIndex*cardWidth-cardGap}} aria-hidden="true"/>}
+        {renderedSlides.map(product=>{
           const images=[...(product.product_images||[])].sort((a,b)=>a.position-b.position);
           const primaryImage=images[0];
           const secondaryImage=images[1];
           const categoryName=product.categories?.name || 'The collection';
-          return <article key={`${product.id}-${index}`} className="new-arrivals__card" aria-label={product.name}>
+          return <article key={product.id} className="new-arrivals__card" aria-label={product.name}>
             <div className="new-arrivals__card-shell">
               <Link to={`/product/${product.id}`} className="new-arrivals__image-link" aria-label={`View ${product.name}`}>
                 <div className="new-arrivals__image-wrap">
-                  {primaryImage?<img className="new-arrivals__image" src={imageUrl(primaryImage.path)} alt={primaryImage.alt || product.name} loading="lazy" decoding="async"/>:<span className="image-empty">Image unavailable</span>}
-                  {secondaryImage&&<img className="new-arrivals__image new-arrivals__image--secondary" src={imageUrl(secondaryImage.path)} alt={secondaryImage.alt || `${product.name} alternate view`} loading="lazy" decoding="async"/>}
+                  {primaryImage?<PerformanceImage className="new-arrivals__image" src={imageUrl(primaryImage.path)} alt={primaryImage.alt || product.name} sizes="(max-width: 420px) 86vw, (max-width: 767px) 78vw, (max-width: 1023px) 38vw, 23vw" loading="lazy" decoding="async"/>:<span className="image-empty">Image unavailable</span>}
+                  {secondaryImage&&<PerformanceImage className="new-arrivals__image new-arrivals__image--secondary" src={imageUrl(secondaryImage.path)} alt={secondaryImage.alt || `${product.name} alternate view`} sizes="(max-width: 420px) 86vw, (max-width: 767px) 78vw, (max-width: 1023px) 38vw, 23vw" loading="lazy" decoding="async"/>}
                 </div>
                 <div className="new-arrivals__card-overlay" aria-hidden="true" />
                 <div className="new-arrivals__card-copy">
@@ -175,6 +188,7 @@ export default function ProductShowcase({products=[],loading=false,error,retry,c
             <div className="new-arrivals__price-row"><span>{product.enquiry_only?'Price on request':money(sellingPrice(product))}</span></div>
           </article>;
         })}
+        {lastRenderedIndex<slides.length&&<div className="new-arrivals__spacer" style={{width:(slides.length-lastRenderedIndex)*cardWidth}} aria-hidden="true"/>}
       </div>
     </div>
 

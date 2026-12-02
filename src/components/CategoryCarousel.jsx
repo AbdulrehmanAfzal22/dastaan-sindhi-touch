@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {ArrowLeft,ArrowUpRight} from 'lucide-react';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -61,7 +62,7 @@ export default function CategoryCarousel({products=[]}){
         const image=category.image;
 
         return <Link key={category.id} to={`/accessories/${encodeURIComponent(category.slug)}`} className={`accessories-masonry__card${isTall?' is-tall':''}`} style={{'--card-index':groupIndex*7+index}} aria-label={`Explore ${category.name}`}>
-          <span className="accessories-masonry__media">{image?<img src={image} alt={category.alt||category.name} loading={groupIndex===0&&index<2?'eager':'lazy'} decoding="async" fetchPriority={groupIndex===0&&index===0?'high':'auto'}/>:<span className="accessories-masonry__placeholder" aria-hidden="true"/>}</span>
+          <span className="accessories-masonry__media">{image?<PerformanceImage src={image} alt={category.alt||category.name} loading={groupIndex===0&&index<2?'eager':'lazy'} decoding="async" fetchPriority={groupIndex===0&&index===0?'high':'auto'}/>:<span className="accessories-masonry__placeholder" aria-hidden="true"/>}</span>
           <span className="accessories-masonry__content">
             <span className="accessories-masonry__eyebrow">{category.name}</span>
             <span className="accessories-masonry__cta">Explore <ArrowUpRight size={14}/></span>

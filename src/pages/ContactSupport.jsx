@@ -1,3 +1,4 @@
+import PerformanceImage from '../components/PerformanceImage';
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {useAuth} from '../hooks/useAuth';
@@ -39,7 +40,7 @@ export default function ContactSupport(){
     }finally{setSending(false);}
   }
 
-  if(!user)return <section className="page support-chat-page"><div className="support-chat-signin"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="Dastaan Crafts seasonal fashion editorial"/><div className="support-chat-signin__copy"><p className="eyebrow">THE HOOD CUSTOMER CARE</p><h1>Let’s talk.</h1><p>Sign in to message our team and keep your conversation in one place.</p><Link className="button" to="/login?returnTo=%2Fcontact-support">Sign in</Link></div></div></section>;
+  if(!user)return <section className="page support-chat-page"><div className="support-chat-signin"><PerformanceImage src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="Dastaan Crafts seasonal fashion editorial"/><div className="support-chat-signin__copy"><p className="eyebrow">THE HOOD CUSTOMER CARE</p><h1>Let’s talk.</h1><p>Sign in to message our team and keep your conversation in one place.</p><Link className="button" to="/login?returnTo=%2Fcontact-support">Sign in</Link></div></div></section>;
   if(conversationsQuery.loading&&!conversationsQuery.data)return <Loading label="Loading your messages…"/>;
   if(conversationsQuery.error)return <ErrorState error={conversationsQuery.error} retry={conversationsQuery.refresh}/>;
 

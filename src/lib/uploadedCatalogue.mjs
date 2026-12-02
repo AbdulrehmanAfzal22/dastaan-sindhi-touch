@@ -15,7 +15,7 @@ const earringNames=[
 const earringProducts=earringNames.map((name,index)=>{
   const number=String(index+1).padStart(2,'0');
   const id=`dastaan-earring-${number}`;
-  const imagePath=`/assets/catalog/earrings/earring-${number}.png`;
+  const imagePath=`/assets/catalog/earrings/earring-${number}.webp`;
   return {
     id,
     name,
@@ -54,7 +54,7 @@ uploadedProducts.push(...necklaceDetails.map((necklace,index)=>{
     created_at:'2026-12-01T00:00:00+00:00',
     featured:false,
     enquiry_only:false,
-    product_images:[{id:`${id}-front`,path:`/assets/catalog/necklaces/necklace-${String(index+1).padStart(2,'0')}.png`,alt:necklace.alt,position:0}],
+    product_images:[{id:`${id}-front`,path:`/assets/catalog/necklaces/necklace-${String(index+1).padStart(2,'0')}.webp`,alt:necklace.alt,position:0}],
     product_variants:[{id:`${id}-one-size`,size:'One Size',active:true}],
   };
 }));

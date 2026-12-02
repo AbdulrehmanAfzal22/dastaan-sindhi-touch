@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,Instagram} from 'lucide-react';
 import '../styles/instagram-embeds.css';
@@ -7,7 +8,7 @@ const posts=[
   {id:'DbGJ_-0ghy0',image:'/assets/instagram/DbGJ_-0ghy0.webp'},
   {id:'DaMrXciAn0Y',image:'/assets/instagram/DaMrXciAn0Y.webp'},
   {id:'DaJrIrJgm-w',image:'/assets/instagram/DaJrIrJgm-w.webp'},
-  {id:'DZfAZHylVFo',image:'/assets/instagram/DZfAZHylVFo.jpg'},
+  {id:'DZfAZHylVFo',image:'/assets/instagram/DZfAZHylVFo.webp'},
   {id:'DYJVvvpAtns',image:'/assets/instagram/DYJVvvpAtns.webp'},
 ].map(post=>({...post,url:`https://www.instagram.com/p/${post.id}/`}));
 
@@ -58,7 +59,7 @@ export default function InstagramPostEmbeds(){
     <div className="hood-instagram-embeds__grid" ref={track} onScroll={updateEdges} role="region" aria-label="Instagram posts" tabIndex={0}>
       {posts.map(({id,url,image},index)=><article key={id}>
         <a className="hols-instagram-media" href={url} target="_blank" rel="noopener noreferrer" aria-label={`View Instagram post ${index+1}`}>
-          <img src={image} alt={`Instagram post ${index+1} from @dastaancrafts`} loading={index<3?'eager':'lazy'} decoding="async"/>
+          <PerformanceImage src={image} alt={`Instagram post ${index+1} from @dastaancrafts`} loading={index<3?'eager':'lazy'} decoding="async"/>
           <span className="hols-instagram-profile"><Instagram size={16} aria-hidden="true"/><span><strong>@dastaancrafts</strong><small>Jewellery &amp; accessories</small></span></span>
           <span className="hols-instagram-open" aria-hidden="true"><Instagram size={18}/></span>
         </a>

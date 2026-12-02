@@ -35,9 +35,9 @@ main :is(p,li,dt,dd,label,legend,summary){color:var(--text-secondary)}
 	box-shadow:0 8px 28px rgba(54,45,34,.08);
 }
 .luxury-header--overlay:not(.luxury-header--scrolled),.luxury-nav.is-home:not(.is-scrolled){
-	background:var(--bg-primary)!important;
-	color:var(--text-primary)!important;
-	border-color:var(--border)!important;
+	background:transparent!important;
+	color:#fff!important;
+	border-color:rgba(255,255,255,.22)!important;
 	box-shadow:none;
 }
 .luxury-header__action,.luxury-header .luxury-header__menu-toggle{color:var(--gold)}
@@ -179,8 +179,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 .shop-filter-sizes__options button:hover,.shop-filter-sizes__options button.is-selected,
 .product-size-selector__options button:hover:not(:disabled),.product-size-selector__options button.is-selected{border-color:var(--accent);background:var(--surface-hover);color:var(--text-primary)}
 
-.home-hero{background:var(--bg-primary)!important;color:var(--text-primary)}
-.home-hero:before{display:none}
+.home-hero{background:#f8dacf!important;color:var(--text-primary)}
+.home-hero:before{display:none!important}
 .home-hero__media{position:absolute;inset:0;z-index:-2}
 .home-hero .luxury-hero__image{object-fit:cover!important;object-position:72% center!important;filter:none!important;transform:none!important;translate:none!important;animation:none!important;will-change:auto!important;mask-image:none!important;-webkit-mask-image:none!important}
 .home-hero .luxury-hero__shade{
@@ -203,6 +203,7 @@ body .home-hero .luxury-outline-button .hood-arrow-bubble{background:var(--gold)
 		min-height:0;
 		background:var(--bg-primary)!important;
 	}
+	.home-hero:before{display:none!important}
 	.home-hero__media{
 		position:relative;
 		inset:auto;
@@ -309,7 +310,7 @@ body .luxury-product-card .luxury-product-card__actions button:focus-visible svg
 .dastaan-marquee.is-visible .dastaan-marquee__track{animation-play-state:running}
 .dastaan-marquee__lane--2 .dastaan-marquee__track{animation-direction:reverse;animation-duration:72s}
 .dastaan-marquee__lane--3 .dastaan-marquee__track{animation-duration:58s}
-.dastaan-marquee.is-paused .dastaan-marquee__track,.dastaan-marquee__rows:hover .dastaan-marquee__track,.dastaan-marquee__rows:focus-within .dastaan-marquee__track{animation-play-state:paused}
+.dastaan-marquee.is-paused .dastaan-marquee__track,.dastaan-marquee__rows:focus-within .dastaan-marquee__track{animation-play-state:paused}
 .dastaan-marquee__group{display:flex;flex:none;gap:16px;padding-right:16px}
 .dastaan-marquee-card{display:block;flex:0 0 clamp(155px,15vw,205px);width:clamp(155px,15vw,205px);padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-primary);box-shadow:var(--shadow-card);text-decoration:none;transition:transform .25s ease,border-color .25s ease}
 .dastaan-marquee-card:hover,.dastaan-marquee-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}

@@ -1,3 +1,4 @@
+import PerformanceImage from '../PerformanceImage';
 import {useEffect,useId,useRef,useState} from 'react';
 import {Upload,CheckCircle2} from 'lucide-react';
 import {isReceiptFileDrag,preventReceiptNavigation,receiveReceiptDrop} from '../../lib/receiptDrop';
@@ -44,6 +45,6 @@ export default function PaymentScreenshotField({onChange,uploadedFile=null,disab
       {uploading?<p>Uploading {file?.name}… Keep this page open.</p>:saved?<p className="payment-upload__success"><CheckCircle2 size={16} aria-hidden="true"/> Screenshot uploaded: {file?.name}</p>:!error&&<p>Choose an image to upload it before submitting your order.</p>}
       {error&&<><p className="payment-upload__error" role="alert">{error}</p>{file&&<button className="payment-upload__retry" type="button" disabled={disabled||uploading} onClick={()=>select(file)}>Retry upload</button>}</>}
     </div>
-    {preview&&<img className="payment-upload-preview" src={preview} alt={saved?'Your uploaded payment screenshot':'Your selected payment screenshot'} onError={()=>setPreview('')}/>}
+    {preview&&<PerformanceImage className="payment-upload-preview" src={preview} alt={saved?'Your uploaded payment screenshot':'Your selected payment screenshot'} onError={()=>setPreview('')}/>}
   </div>;
 }

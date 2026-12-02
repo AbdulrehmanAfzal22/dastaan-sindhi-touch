@@ -1,3 +1,4 @@
+import PerformanceImage from '../components/PerformanceImage';
 import {INSTAGRAM_URL} from '../config/hoodStore';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Check,Instagram,Link2,LoaderCircle,RefreshCw,Unplug} from 'lucide-react';
@@ -117,7 +118,7 @@ export default function InstagramReels(){
     </>}
     <section className="admin-reel-list" aria-labelledby="admin-reel-list-title"><div className="admin-reel-list__heading"><h2 id="admin-reel-list-title">Synced Reels</h2><span>{feed.data?.length||0} shown · newest first</span></div>
       {feed.loading&&!feed.data?<Loading label="Loading synced Reels…"/>:feed.error?<ErrorState error={feed.error} retry={feed.refresh}/>:!feed.data?.length?<Empty title="No Instagram Reels synced" text="Connect Instagram and refresh the feed. The storefront will remain on its Instagram follow fallback until then." link={null} action={null}/>:<div className="admin-reel-list__items">{feed.data.map(reel=><article className="admin-reel-row" key={reel.id}>
-        <div className="admin-reel-row__thumb">{reel.thumbnail_url?<img src={reel.thumbnail_url} alt="" loading="lazy"/>:<Instagram size={20}/>}</div>
+        <div className="admin-reel-row__thumb">{reel.thumbnail_url?<PerformanceImage src={reel.thumbnail_url} alt="" loading="lazy"/>:<Instagram size={20}/>}</div>
         <div className="admin-reel-row__info"><strong>{reel.published_at?new Date(reel.published_at).toLocaleString():'Instagram Reel'}</strong><span>@{reel.username} · {reel.media_type||'VIDEO'}{reel.view_count!==null?` · ${Number(reel.view_count).toLocaleString()} views`:''}{reel.like_count!==null?` · ${Number(reel.like_count).toLocaleString()} likes`:''}{reel.comment_count!==null?` · ${Number(reel.comment_count).toLocaleString()} comments`:''}</span><span>{reel.caption||'No caption'}</span>
           <div className="admin-reel-row__link-editor"><label>Shop product<select value={reelLinks[reel.id]?.product_id||''} onChange={event=>setReelLinks(current=>({...current,[reel.id]:{...current[reel.id],product_id:event.target.value}}))}><option value="">No product</option>{(products.data||[]).filter(product=>product.status==='published').map(product=><option key={product.id} value={product.id}>{product.name}</option>)}</select></label><label>Or collection / shop URL<input value={reelLinks[reel.id]?.shop_url||''} onChange={event=>setReelLinks(current=>({...current,[reel.id]:{...current[reel.id],shop_url:event.target.value}}))} placeholder="/collections/evening"/></label><button className="button outline" type="button" disabled={busy===reel.id} onClick={()=>saveReelLink(reel)}>{busy===reel.id?'Saving…':'Save shop link'}</button></div>
         </div>

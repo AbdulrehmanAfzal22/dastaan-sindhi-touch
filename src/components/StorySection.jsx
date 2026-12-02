@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {ArrowRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {useQuery} from '../hooks/useQuery';
@@ -9,9 +10,9 @@ import RevealAnimation from './RevealAnimation';
 export const STYLE_DISCOVERY_SECTION={
   title:'Find Your Style',
   cards:[
-    {id:'everyday-elegance',title:'Everyday Elegance',description:'Timeless pieces for daily dressing.',categoryLink:{section:'collections',slug:null,match:['everyday','daily','casual','essential','basics']},image:'https://images.pexels.com/photos/29814515/pexels-photo-29814515.jpeg?auto=compress&cs=tinysrgb&w=1200',imageAlt:'A woman in a refined beige outfit on a European city street'},
-    {id:'occasion-wear',title:'Occasion Wear',description:'Statement pieces for special moments.',categoryLink:{section:'collections',slug:null,match:['occasion','formal','evening','party','event']},image:'https://images.pexels.com/photos/34024248/pexels-photo-34024248.jpeg?auto=compress&cs=tinysrgb&w=1200',imageAlt:'A woman in a flowing red evening gown in a softly lit theater'},
-    {id:'complete-the-look',title:'Complete The Look',description:'Accessories that finish your style.',categoryLink:{section:'accessories',slug:null,match:[]},image:'https://images.pexels.com/photos/34976481/pexels-photo-34976481.jpeg?auto=compress&cs=tinysrgb&w=1200',imageAlt:'A fashion editorial flat lay with a handbag, sunglasses, and magazine'}
+    {id:'everyday-elegance',title:'Everyday Elegance',description:'Timeless pieces for daily dressing.',categoryLink:{section:'collections',slug:null,match:['everyday','daily','casual','essential','basics']},image:'https://images.pexels.com/photos/29814515/pexels-photo-29814515.jpeg?auto=compress&cs=tinysrgb&w=1200&fm=webp',imageAlt:'A woman in a refined beige outfit on a European city street'},
+    {id:'occasion-wear',title:'Occasion Wear',description:'Statement pieces for special moments.',categoryLink:{section:'collections',slug:null,match:['occasion','formal','evening','party','event']},image:'https://images.pexels.com/photos/34024248/pexels-photo-34024248.jpeg?auto=compress&cs=tinysrgb&w=1200&fm=webp',imageAlt:'A woman in a flowing red evening gown in a softly lit theater'},
+    {id:'complete-the-look',title:'Complete The Look',description:'Accessories that finish your style.',categoryLink:{section:'accessories',slug:null,match:[]},image:'https://images.pexels.com/photos/34976481/pexels-photo-34976481.jpeg?auto=compress&cs=tinysrgb&w=1200&fm=webp',imageAlt:'A fashion editorial flat lay with a handbag, sunglasses, and magazine'}
   ]
 };
 
@@ -46,7 +47,7 @@ export default function StorySection({products=[],section=STYLE_DISCOVERY_SECTIO
       const to=category?.slug?`${base}/${encodeURIComponent(category.slug)}`:base;
       return <RevealAnimation key={card.id} className="home-style-discovery__item" delay={index*100}>
         <article className="home-style-card">
-          <Link className="home-style-card__image-link" to={to} aria-label={`Explore ${card.title}`}><img src={image} alt={imageAlt} loading="lazy" decoding="async"/><span className="home-style-card__shade" aria-hidden="true"/><span className="home-style-card__arrow" aria-hidden="true"><ArrowRight size={18}/></span></Link>
+          <Link className="home-style-card__image-link" to={to} aria-label={`Explore ${card.title}`}><PerformanceImage src={image} alt={imageAlt} loading="lazy" decoding="async"/><span className="home-style-card__shade" aria-hidden="true"/><span className="home-style-card__arrow" aria-hidden="true"><ArrowRight size={18}/></span></Link>
           <div className="home-style-card__copy"><h3>{card.title}</h3><p>{card.description}</p><Link className="home-style-card__cta" to={to}>Explore <ArrowRight size={15} aria-hidden="true"/></Link></div>
         </article>
       </RevealAnimation>;

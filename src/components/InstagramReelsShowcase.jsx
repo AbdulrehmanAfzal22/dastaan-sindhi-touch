@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {INSTAGRAM_URL} from '../config/hoodStore';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useReducedMotion} from 'framer-motion';
@@ -45,10 +46,10 @@ function ReelCard({reel}){
 
   return <article className="reels-showcase__card">
     <a className="reels-showcase__preview" href={reel.instagram_url} target="_blank" rel="noreferrer" aria-label={isReel?`Watch ${reel.category||'Instagram Reel'} on Instagram`:'View Instagram post on Instagram'}>
-      {isReel&&reel.media_url?<video ref={videoRef} className="reels-showcase__thumbnail" src={reel.media_url} poster={reel.thumbnail_url||undefined} autoPlay={isVisible} muted loop playsInline preload="metadata" aria-label="Instagram Reel"/>:thumbnailUrl&&<img className="reels-showcase__thumbnail" src={thumbnailUrl} alt={reel.category?`${reel.category} Instagram preview`:'Instagram post preview'} loading="lazy" decoding="async"/>}
+      {isReel&&reel.media_url?<video ref={videoRef} className="reels-showcase__thumbnail" src={reel.media_url} poster={reel.thumbnail_url||undefined} autoPlay={isVisible} muted loop playsInline preload="metadata" aria-label="Instagram Reel"/>:thumbnailUrl&&<PerformanceImage className="reels-showcase__thumbnail" src={thumbnailUrl} alt={reel.category?`${reel.category} Instagram preview`:'Instagram post preview'} loading="lazy" decoding="async"/>}
       <span className="reels-showcase__wash" aria-hidden="true"/>
       <span className="reels-showcase__profile">
-        {reel.profile_image?<img src={reel.profile_image} alt="" loading="lazy" decoding="async"/>:<span className="reels-showcase__profile-monogram" aria-hidden="true"><Instagram size={15}/></span>}
+        {reel.profile_image?<PerformanceImage src={reel.profile_image} alt="" loading="lazy" decoding="async"/>:<span className="reels-showcase__profile-monogram" aria-hidden="true"><Instagram size={15}/></span>}
         <span><strong>@{reel.username||'Dastaan Crafts'}</strong>{(reel.category||reel.caption)&&<small>{reel.category||reel.caption}</small>}</span>
       </span>
       {reel.media_type==='CAROUSEL_ALBUM'&&<span className="reels-showcase__carousel" aria-label="Carousel post"><Images size={17}/></span>}

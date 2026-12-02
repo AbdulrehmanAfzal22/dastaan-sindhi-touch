@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {useState} from 'react';
 import {ArrowLeft,ArrowUp,MessageCircle} from 'lucide-react';
 import {ErrorState,Loading} from './Feedback';
@@ -72,7 +73,7 @@ export default function SupportChatWorkspace({conversations,activeConversation,a
           <button className="support-chat__send" type="submit" aria-label="Send message" title="Send message" disabled={sending||!draft.trim()}><ArrowUp size={20} strokeWidth={1.8}/></button>
         </form>
       </>:<div className={`support-chat__welcome${viewer==='customer'?' support-chat__welcome--concierge':''}`}>
-        {viewer==='customer'&&<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Dastaan Crafts seasonal fashion editorial"/>}
+        {viewer==='customer'&&<PerformanceImage src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Dastaan Crafts seasonal fashion editorial"/>}
         <div className="support-chat__welcome-copy"><p className="eyebrow">THE HOOD · PERSONAL SERVICE</p><h2>{viewer==='admin'?'Choose a customer':'Welcome to Dastaan Crafts Customer Care'}</h2><span>{viewer==='admin'?'Select a conversation to read and reply.':'Your personal styling and support assistant'}</span></div>
       </div>}
     </section>

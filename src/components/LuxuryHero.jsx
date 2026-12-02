@@ -1,8 +1,10 @@
+import PerformanceImage from './PerformanceImage';
 import {useEffect,useRef} from 'react';
 import {ArrowDown,ArrowUpRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 
-const heroImage = '/assets/campaign/dastaan-sindhi-touch-hero.jpg';
+const heroImage = '/assets/campaign/dastaan-sindhi-touch-hero.webp';
+const heroBackdropImage = '/assets/campaign/dastaan-sindhi-touch-hero-640w.webp';
 
 export default function LuxuryHero(){
   const heroRef=useRef(null);
@@ -23,9 +25,9 @@ export default function LuxuryHero(){
     return()=>{window.removeEventListener('scroll',update);cancelAnimationFrame(frame);};
   },[]);
 
-  return <section ref={heroRef} className="luxury-hero home-hero" aria-labelledby="hero-title" style={{'--hero-image-source': `url("${heroImage}")`}}>
+  return <section ref={heroRef} className="luxury-hero home-hero" aria-labelledby="hero-title" style={{'--hero-image-source': `url("${heroBackdropImage}")`}}>
     <picture className="home-hero__media">
-      <img className="luxury-hero__image" src={heroImage} sizes="100vw" alt="Model wearing traditional Sindhi jewelry and a black dupatta" fetchPriority="high" decoding="async"/>
+      <PerformanceImage className="luxury-hero__image" src={heroImage} sizes="100vw" alt="Model wearing traditional Sindhi jewelry and a black dupatta" fetchPriority="high" priority decoding="async"/>
     </picture>
     <div className="luxury-hero__shade"/>
     <div className="luxury-hero__content">

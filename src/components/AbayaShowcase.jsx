@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowUpRight,Pause,Play} from 'lucide-react';
@@ -10,7 +11,7 @@ function AbayaCard({product,duplicate=false}){
   const colour=product.product_variants[0];
   return <Link className="hood-colour-card" to={`/product/${product.id}`} aria-hidden={duplicate||undefined} tabIndex={duplicate?-1:undefined}>
     <div>
-      <img src={imageUrl(photo.path)} alt="" loading="lazy" decoding="async"/>
+      <PerformanceImage src={imageUrl(photo.path)} alt="" loading="lazy" decoding="async"/>
       <span className="hood-arrow-bubble" aria-hidden="true"><ArrowUpRight size={15}/></span>
     </div>
     <h3><i style={{backgroundColor:colour.color_hex}} aria-hidden="true"/>{product.name}</h3>

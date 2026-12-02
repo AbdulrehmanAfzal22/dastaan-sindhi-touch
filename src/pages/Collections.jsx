@@ -1,3 +1,4 @@
+import PerformanceImage from '../components/PerformanceImage';
 import {ArrowUpRight} from 'lucide-react';
 import {Link,Navigate} from 'react-router-dom';
 import {useQuery} from '../hooks/useQuery';
@@ -37,7 +38,7 @@ export default function Collections({isAccessory=false}){
   return <div className={`page collections-directory ${isAccessory?'collections-directory--accessories':''}`}>
     <header className="collections-directory__heading"><p className="eyebrow">The Dastaan Crafts wardrobe</p><h1>{sectionName}</h1><p>Distinct expressions, considered together.</p></header>
     {collections.length?isAccessory?<div className="collections-directory__grid">{collections.map(({category,image,alt})=><Link className="collection-directory-card" key={category.id} to={`${categoryBase}/${encodeURIComponent(category.slug)}`} aria-label={`Explore ${category.name}`}>
-      <span className="collection-directory-card__media">{image?<img src={image} alt={alt} loading="lazy" decoding="async"/>:<span className="collection-directory-card__placeholder" aria-hidden="true">{category.name.slice(0,1)}</span>}<span className="collection-directory-card__cta">Explore <ArrowUpRight size={15}/></span></span>
+      <span className="collection-directory-card__media">{image?<PerformanceImage src={image} alt={alt} loading="lazy" decoding="async"/>:<span className="collection-directory-card__placeholder" aria-hidden="true">{category.name.slice(0,1)}</span>}<span className="collection-directory-card__cta">Explore <ArrowUpRight size={15}/></span></span>
       <span className="collection-directory-card__name">{category.name}</span>
     </Link>)}</div>:<CollectionPuzzle collections={collections.map(({category,image,alt})=>({slug:category.slug,name:category.name,displayOrder:category.display_order||0,image,alt}))}/>:<div className="collections-directory__empty"><p className="eyebrow">A new edit is on its way</p><h2>Collections are taking shape.</h2></div>}
   </div>;

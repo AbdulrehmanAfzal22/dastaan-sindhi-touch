@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import { useState } from "react";
 import {useEffect,useRef} from 'react';
 import {ChevronLeft,ChevronRight,Expand,X} from 'lucide-react';
@@ -42,7 +43,7 @@ export default function ProductGallery({ images = [] }) {
   return (
     <div className="product-gallery product-gallery--premium">
       <div className="product-gallery-main" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        <img key={current.path} src={imageUrl(current.path)} alt={current.alt || "Product photo"} decoding="async" fetchPriority="high"/>
+        <PerformanceImage key={current.path} src={imageUrl(current.path)} alt={current.alt || "Product photo"} decoding="async" fetchPriority="high"/>
         {images.length>1&&<><button type="button" className="product-gallery__arrow product-gallery__arrow--previous" onClick={()=>move(-1)} aria-label="Previous product image"><ChevronLeft size={19}/></button><button type="button" className="product-gallery__arrow product-gallery__arrow--next" onClick={()=>move(1)} aria-label="Next product image"><ChevronRight size={19}/></button></>}
         <button ref={zoomTrigger} type="button" className="product-gallery__zoom" onClick={()=>setZoomed(true)} aria-label="Open image zoom"><Expand size={16}/><span>View detail</span></button>
       </div>
@@ -57,12 +58,12 @@ export default function ProductGallery({ images = [] }) {
               onClick={() => setActive(image)}
               aria-label={`Show photo ${image.alt || "product image"}`}
             >
-              <img src={imageUrl(image.path)} alt="" width="72" loading="lazy" decoding="async" />
+              <PerformanceImage src={imageUrl(image.path)} alt="" width="72" loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
       )}
-      {zoomed&&<div className="product-gallery-zoom" role="dialog" aria-modal="true" aria-label="Product image detail" onClick={()=>setZoomed(false)}><button ref={zoomClose} type="button" className="product-gallery-zoom__close" onClick={()=>setZoomed(false)} aria-label="Close image zoom"><X size={21}/></button><img src={imageUrl(current.path)} alt={current.alt||'Product photo'} onClick={event=>event.stopPropagation()}/></div>}
+      {zoomed&&<div className="product-gallery-zoom" role="dialog" aria-modal="true" aria-label="Product image detail" onClick={()=>setZoomed(false)}><button ref={zoomClose} type="button" className="product-gallery-zoom__close" onClick={()=>setZoomed(false)} aria-label="Close image zoom"><X size={21}/></button><PerformanceImage src={imageUrl(current.path)} alt={current.alt||'Product photo'} onClick={event=>event.stopPropagation()}/></div>}
     </div>
   );
 }

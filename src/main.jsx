@@ -3,7 +3,6 @@ import {createRoot} from 'react-dom/client';
 import {useEffect,useRef} from 'react';
 import {useLocation} from 'react-router-dom';
 import {BrowserRouter} from 'react-router-dom';
-import {AnimatePresence,LayoutGroup} from 'framer-motion';
 import {Toaster} from 'sonner';
 import {SessionProvider} from './context/SessionContext';
 import CursorProvider from './components/CursorProvider';
@@ -47,7 +46,7 @@ function RouteTransitions(){
     const timer=window.setTimeout(()=>{const target=location.hash?document.getElementById(location.hash.slice(1)):null;target?target.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0);},location.pathname.startsWith('/admin')?0:450);
     return()=>window.clearTimeout(timer);
   },[location.pathname,location.hash]);
-  return <LayoutGroup id="maison-elan-routes"><AnimatePresence mode="popLayout" initial={false}><AppRoutes key={location.pathname} location={location}/></AnimatePresence></LayoutGroup>;
+  return <AppRoutes location={location}/>;
 }
 
 createRoot(document.getElementById('root')).render(<App/>);

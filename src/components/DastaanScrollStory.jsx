@@ -1,3 +1,4 @@
+import PerformanceImage from './PerformanceImage';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowUpRight,Pause,Play} from 'lucide-react';
@@ -11,7 +12,7 @@ function getImage(product){
 function StoryCard({product,duplicate=false}){
   const image=getImage(product);
   return <Link className="dastaan-marquee-card" to={`/product/${product.id}`} aria-label={`View ${product.name}`} aria-hidden={duplicate||undefined} tabIndex={duplicate?-1:undefined}>
-    <span className="dastaan-marquee-card__image"><img src={imageUrl(image.path)} alt={duplicate?'':image.alt||product.name} loading="eager" decoding="async"/><span className="hood-arrow-bubble" aria-hidden="true"><ArrowUpRight size={14}/></span></span>
+    <span className="dastaan-marquee-card__image"><PerformanceImage src={imageUrl(image.path)} alt={duplicate?'':image.alt||product.name} sizes="(max-width: 600px) 40vw, (max-width: 1024px) 26vw, 15vw" loading="lazy" decoding="async"/><span className="hood-arrow-bubble" aria-hidden="true"><ArrowUpRight size={14}/></span></span>
     <span className="dastaan-marquee-card__name">{product.name}</span>
     <span className="dastaan-marquee-card__price"><ProductPrice product={product}/></span>
   </Link>;
@@ -21,7 +22,7 @@ export default function DastaanScrollStory({products=[]}){
   const sectionRef=useRef(null);
   const [visible,setVisible]=useState(false);
   const [paused,setPaused]=useState(false);
-  const candidates=products.filter(product=>getImage(product));
+  const candidates=products.filter(product=>getImage(product)).slice(0,10);
   useEffect(()=>{
     const section=sectionRef.current;
     if(!section)return;
@@ -47,7 +48,7 @@ export default function DastaanScrollStory({products=[]}){
     </div>
     {candidates.length?<div className="dastaan-marquee__rows">
       {lanes.map((lane,laneIndex)=>{
-        const loop=Array.from({length:Math.max(8,lane.length)},(_,index)=>lane[index%lane.length]);
+        const loop=Array.from({length:Math.max(10,lane.length)},(_,index)=>lane[index%lane.length]);
         return <div key={laneIndex} className={`dastaan-marquee__lane dastaan-marquee__lane--${laneIndex+1}`} role="group" aria-label={`Product row ${laneIndex+1}`}>
           <div className="dastaan-marquee__track">
             <div className="dastaan-marquee__group">{loop.map((product,index)=><StoryCard key={`${product.id}-${index}`} product={product}/>)}</div>

@@ -1,3 +1,4 @@
+import PerformanceImage from '../PerformanceImage';
 import ProductPrice from '../ProductPrice';
 import {money,imageUrl} from '../../lib/supabase';
 import {galleryImages} from '../../lib/productOptions';
@@ -8,7 +9,7 @@ export default function CartItem({item,onQuantityChange,onRemove}){
   const product=variant?.products;
   const image=galleryImages(product?.product_images,variant?.color)[0];
   return <div className="cart-item">
-    {image&&<img src={imageUrl(image.path)} alt={product.name} width="90"/>}
+    {image&&<PerformanceImage src={imageUrl(image.path)} alt={product.name} width="90"/>}
     <div>
       <h3>{product?.name||'This piece is no longer available'}</h3>
       <p className="muted">{variant?.color} · {variant?.size}</p>
