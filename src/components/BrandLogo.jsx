@@ -1,0 +1,1 @@
+export default function BrandLogo({className=''}){return <img className={`hood-logo ${className}`} src="/assets/brand/dastaan-crafts.png" alt="Dastaan Crafts — Sustainability, Heritage, Empowerment" width="506" height="414" decoding="async"/>;}

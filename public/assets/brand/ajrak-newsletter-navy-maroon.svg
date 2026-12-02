@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="96" viewBox="0 0 144 96">
+  <defs>
+    <g id="diamond">
+      <path d="M0-19 28 0 0 19-28 0Z" fill="currentColor" stroke="#e2c18a" stroke-width="1.3"/>
+      <path d="M0-13 19 0 0 13-19 0Z" fill="#88172c" stroke="#faf2e5" stroke-width="1.1"/>
+      <path d="M0-8 11 0 0 8-11 0Z" fill="#1b2b46" stroke="#d1a664"/>
+      <path d="M0-3.5 4.5 0 0 3.5-4.5 0Z" fill="#faf2e5"/>
+    </g>
+    <g id="rosette">
+      <path d="M0-13 3.5-4.5 13 0 3.5 4.5 0 13-3.5 4.5-13 0-3.5-4.5Z" fill="#faf2e5"/>
+      <path d="M0-5 5 0 0 5-5 0Z" fill="#1b2b46"/>
+      <circle r="1.5" fill="#d1a664"/>
+      <path d="m-8-9 1 1-1 1-1-1Zm16 0 1 1-1 1-1-1Zm0 16 1 1-1 1-1-1Zm-16 0 1 1-1 1-1-1Z" fill="#d1a664"/>
+    </g>
+    <g id="stitch" fill="#d1a664">
+      <path d="M0-4 3 0 0 4-3 0Z"/>
+      <circle cx="-6" r=".9"/>
+      <circle cx="6" r=".9"/>
+    </g>
+  </defs>
+  <path fill="#1b2b46" d="M0 0h144v48H0z"/>
+  <path fill="#72162b" d="M0 48h144v48H0z"/>
+  <use href="#diamond" x="36" y="24" color="#72162b"/>
+  <use href="#diamond" x="108" y="72" color="#1b2b46"/>
+  <use href="#rosette" x="108" y="24"/>
+  <use href="#rosette" x="36" y="72"/>
+  <use href="#stitch" x="72" y="0"/>
+  <use href="#stitch" x="72" y="48"/>
+  <use href="#stitch" x="72" y="96"/>
+  <use href="#stitch" x="0" y="0"/>
+  <use href="#stitch" x="144" y="0"/>
+  <use href="#stitch" x="0" y="48"/>
+  <use href="#stitch" x="144" y="48"/>
+  <use href="#stitch" x="0" y="96"/>
+  <use href="#stitch" x="144" y="96"/>
+</svg>

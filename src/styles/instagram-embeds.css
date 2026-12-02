@@ -1,0 +1,72 @@
+.hood-instagram-embeds{
+  overflow:hidden;
+  background:var(--bg-primary)!important;
+  color:var(--text-primary)!important;
+}
+.hood-instagram-embeds .hood-section__heading{align-items:flex-end}
+.hood-instagram-embeds .hood-section__heading h2,
+.hood-instagram-embeds .hood-section__heading h2 em{color:var(--text-primary)!important}
+.hood-instagram-embeds__heading p{margin:8px 0 0;color:var(--text-secondary)!important;font-size:13px}
+.hood-instagram-embeds__tools{display:flex;align-items:center;gap:20px}
+.hood-instagram-embeds__tools>a{
+  display:inline-flex;align-items:center;gap:7px;color:var(--text-primary)!important;
+  font-size:10px;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;
+  border-bottom:1px solid var(--accent);padding-bottom:7px;white-space:nowrap;
+}
+.hood-instagram-controls{display:flex;align-items:center;gap:9px;flex:none}
+.hood-instagram-controls button{
+  display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);
+  border-radius:50%;background:var(--surface);color:var(--text-primary);cursor:pointer;
+}
+.hood-instagram-controls button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.hood-instagram-controls button:disabled{opacity:.35;cursor:default}
+.hood-instagram-embeds__grid{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);
+  gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;
+  scrollbar-color:var(--accent) var(--bg-secondary);padding-bottom:12px;overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.hood-instagram-embeds__grid article{
+  min-width:0;scroll-snap-align:start;border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;background:var(--surface);
+}
+.hols-instagram-media{
+  position:relative;display:block;aspect-ratio:4/5;overflow:hidden;
+  background:var(--surface);color:#fff;text-decoration:none;
+}
+.hols-instagram-media>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.hood-instagram-embeds__grid article:hover .hols-instagram-media>img{transform:scale(1.025)}
+.hols-instagram-profile{
+  position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:9px;
+  max-width:calc(100% - 28px);padding:8px 10px;border:1px solid #ffffff40;border-radius:4px;
+  background:rgba(36,26,32,.76);color:#fff;
+}
+.hols-instagram-profile>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.hols-instagram-profile strong{font-size:11px;font-weight:600}
+.hols-instagram-profile small{font-size:9px;color:#fff;white-space:nowrap}
+.hols-instagram-open{
+  position:absolute;right:12px;bottom:12px;display:grid;width:36px;height:36px;
+  place-items:center;border:1px solid #ffffff88;border-radius:50%;
+  background:rgba(36,26,32,.68);color:#fff;
+}
+.hood-instagram-embeds__grid footer{
+  display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:8px;padding:3px 12px;
+  color:var(--text-primary);font-size:10px;
+}
+.hood-instagram-embeds__grid footer :is(a,span){
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;
+  color:var(--text-primary);font-size:10px;text-decoration:none;
+}
+.hood-instagram-embeds__grid footer a:hover{color:var(--accent)}
+.hood-instagram-embeds :is(a,button):focus-visible,.hood-instagram-embeds__grid:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+@media(max-width:900px){.hood-instagram-embeds__grid{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:600px){
+  .hood-instagram-embeds .hood-section__heading{align-items:flex-start}
+  .hood-instagram-embeds__tools{width:100%;justify-content:space-between}
+  .hood-instagram-embeds__grid{grid-auto-columns:84%;gap:12px}
+  .hood-instagram-controls{gap:6px}
+  .hood-instagram-controls button{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.hood-instagram-embeds__grid{scroll-behavior:auto}}
